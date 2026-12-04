@@ -16,7 +16,7 @@ import { playText, stopPlayback } from '../../audio/playback';
 import { SymbolRow } from '../../components/CodeDisplay';
 import { MorseKey } from '../../components/MorseKey';
 import { Button, ProgressBar } from '../../components/ui';
-import { KeyerApi, useKeyer } from '../../hooks/useKeyer';
+import { useKeyer } from '../../hooks/useKeyer';
 import { DecoderEvent } from '../../lib/decoder';
 import { judgeKeyed } from '../../lib/abbrevKey';
 import { prettyCode } from '../../lib/morse';
