@@ -137,6 +137,13 @@ export const de = {
   'abbrev.again': 'Nochmal hören',
   'abbrev.yours': 'Deine Wahl: {text}',
   'abbrev.next': 'Weiter',
+  'abbrev.modeListen': "Hören und Bedeutung wählen",
+  'abbrev.modeKey': "Bedeutung sehen und tasten",
+  'abbrev.keyInfo': "Tippe den Code in Ruhe auf der Taste. Zwischen den Zeichen kurz warten; Betriebszeichen wie <AR> am Stück ohne Pause tasten. Tempo und Pausen passen sich dir an.",
+  'abbrev.keyPrompt': "Taste {done} von {total} Zeichen",
+  'abbrev.keyCorrect': "Richtig getastet",
+  'abbrev.keyWrong': "Nicht ganz. So klingt der Code, probier es beim nächsten Mal wieder",
+  'abbrev.keyRestart': "Von vorn beginnen",
   'settings.abbrev': 'Abkürzungen',
 
   'error.title': 'Da ist etwas schiefgelaufen.',

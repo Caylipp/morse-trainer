@@ -138,6 +138,13 @@ export const vi: Dictionary = {
   'abbrev.again': 'Nghe lại',
   'abbrev.yours': 'Bạn đã chọn: {text}',
   'abbrev.next': 'Tiếp tục',
+  'abbrev.modeListen': "Nghe rồi chọn nghĩa",
+  'abbrev.modeKey': "Xem nghĩa rồi gõ mã",
+  'abbrev.keyInfo': "Cứ thong thả gõ mã trên phím. Chờ một chút giữa các ký tự; gõ liền một mạch các ký hiệu như <AR>, không ngắt. Tốc độ và khoảng nghỉ tự thích nghi theo bạn.",
+  'abbrev.keyPrompt': "Gõ ký tự {done} trên {total}",
+  'abbrev.keyCorrect': "Gõ đúng",
+  'abbrev.keyWrong': "Chưa đúng. Mã nghe như thế này, bạn sẽ có lần thử khác sau",
+  'abbrev.keyRestart': "Bắt đầu lại",
   'settings.abbrev': 'Từ viết tắt',
 
   'error.title': 'Đã xảy ra lỗi.',

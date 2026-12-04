@@ -138,6 +138,13 @@ export const en: Dictionary = {
   'abbrev.again': 'Listen again',
   'abbrev.yours': 'Your choice: {text}',
   'abbrev.next': 'Next',
+  'abbrev.modeListen': "Listen and pick the meaning",
+  'abbrev.modeKey': "See the meaning and key it",
+  'abbrev.keyInfo': "Key the code calmly. Wait briefly between characters; key prosigns like <AR> in one run without a pause. Tempo and gaps adapt to you.",
+  'abbrev.keyPrompt': "Key character {done} of {total}",
+  'abbrev.keyCorrect': "Keyed correctly",
+  'abbrev.keyWrong': "Not quite. This is how the code sounds, you will get another go later",
+  'abbrev.keyRestart': "Start over",
   'settings.abbrev': 'Abbreviations',
 
   'error.title': 'Something went wrong.',
