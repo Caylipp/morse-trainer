@@ -47,6 +47,9 @@ export default function SettingsScreen() {
             <Row label={t('more.abbrev')} hint={t('more.abbrevHint')}>
               <Button icon="chatbubbles-outline" accessibilityLabel={t('more.abbrev')} onPress={() => router.navigate('/abbrev' as never)} />
             </Row>
+            <Row label={t('more.callsign')} hint={t('more.callsignHint')}>
+              <Button icon="radio-outline" accessibilityLabel={t('more.callsign')} onPress={() => router.navigate('/callsign' as never)} />
+            </Row>
           </Card>
         </View>
 

@@ -35,6 +35,7 @@ export default function TabLayout() {
       {/* Unterseiten, erreichbar über die Optionen (nicht in der Tab-Leiste). */}
       <Tabs.Screen name="stats" options={{ href: null }} />
       <Tabs.Screen name="abbrev" options={{ href: null }} />
+      <Tabs.Screen name="callsign" options={{ href: null }} />
     </Tabs>
   );
 }
