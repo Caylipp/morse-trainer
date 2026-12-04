@@ -129,6 +129,7 @@ export const vi: Dictionary = {
   'abbrev.progress': '{mastered}/{total} đã chắc, {due} đến hạn',
   'abbrev.q': 'Mã Q',
   'abbrev.abbr': 'Viết tắt',
+  'abbrev.prosign': 'Ký hiệu nghiệp vụ (gửi liền)',
   'abbrev.new': 'Mới',
   'abbrev.prompt': 'Nghĩa là gì?',
   'abbrev.listenCarefully': 'Hãy nghe kỹ',

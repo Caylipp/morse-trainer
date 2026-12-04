@@ -1,12 +1,15 @@
 import {
   buildTree,
+  codeOf,
   candidatesForPrefix,
   decodeChar,
   decodeText,
   encodeChar,
   encodeText,
   MORSE_TABLE,
+  PROSIGN_TABLE,
   prettyCode,
+  tokenizeText,
 } from '../morse';
 
 describe('morse table', () => {
@@ -52,5 +55,23 @@ describe('buildTree', () => {
     expect(t.char).toBe('T');
     expect(e.x).toBeLessThan(t.x);
     expect(nodes.find((n) => n.code === '...-')!.char).toBe('V');
+  });
+});
+
+describe('Prosign-Codes', () => {
+  it('hat die richtigen Codes', () => {
+    expect(PROSIGN_TABLE['<AR>']).toBe('.-.-.');
+    expect(PROSIGN_TABLE['<SK>']).toBe('...-.-');
+    expect(PROSIGN_TABLE['<BK>']).toBe('-...-.-');
+    expect(PROSIGN_TABLE['<KN>']).toBe('-.--.');
+    expect(PROSIGN_TABLE['<BT>']).toBe('-...-');
+    expect(codeOf('E')).toBe('.');
+    expect(codeOf('<XX>')).toBeUndefined();
+  });
+
+  it('tokenisiert und kodiert Prosigns als ein Zeichen', () => {
+    expect(tokenizeText('<ar>')).toEqual([['<AR>']]);
+    expect(tokenizeText('<XX>')).toEqual([['X', 'X']]);
+    expect(encodeText('E <SK>')).toBe('. / ...-.-');
   });
 });

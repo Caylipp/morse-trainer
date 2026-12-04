@@ -69,6 +69,23 @@ export const MORSE_TABLE: Readonly<Record<string, string>> = {
   '@': '.--.-.',
 };
 
+/**
+ * Prosigns (Betriebszeichen): werden zusammengezogen ohne Zeichenpause gegeben.
+ * Im Text als `<AR>` geschrieben; als ein einziges Zeichen mit einem langen Code behandelt.
+ */
+export const PROSIGN_TABLE: Readonly<Record<string, string>> = {
+  '<AR>': '.-.-.',
+  '<SK>': '...-.-',
+  '<BK>': '-...-.-',
+  '<KN>': '-.--.',
+  '<BT>': '-...-',
+};
+
+/** Code eines Zeichens oder Prosigns (`<AR>`), sonst `undefined`. */
+export function codeOf(token: string): string | undefined {
+  return PROSIGN_TABLE[token] ?? MORSE_TABLE[token];
+}
+
 const CODE_TO_CHAR: Readonly<Record<string, string>> = Object.fromEntries(
   Object.entries(MORSE_TABLE).map(([char, code]) => [code, char]),
 );
@@ -89,7 +106,7 @@ export function encodeChar(char: string): string | undefined {
  */
 export function encodeText(text: string): string {
   return tokenizeText(text)
-    .map((word) => word.map((c) => MORSE_TABLE[c]).join(' '))
+    .map((word) => word.map((c) => codeOf(c)).join(' '))
     .filter((w) => w.length > 0)
     .join(' / ');
 }
@@ -102,7 +119,11 @@ export function tokenizeText(text: string): string[][] {
     .map((word) => {
       const chars: string[] = [];
       for (let i = 0; i < word.length; i++) {
-        if (word[i] === 'C' && word[i + 1] === 'H') {
+        const prosign = /^<[A-Z]{2}>/.exec(word.slice(i))?.[0];
+        if (prosign && PROSIGN_TABLE[prosign] !== undefined) {
+          chars.push(prosign);
+          i += prosign.length - 1;
+        } else if (word[i] === 'C' && word[i + 1] === 'H') {
           chars.push('CH');
           i++;
         } else if (MORSE_TABLE[word[i]] !== undefined) {

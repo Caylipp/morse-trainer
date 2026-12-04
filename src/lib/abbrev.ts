@@ -1,10 +1,9 @@
 /**
  * Q-Codes und gängige Funk-Abkürzungen mit Bedeutung in DE/EN/VI.
- * Prosigns (AR, SK, BK …) fehlen bewusst: Sie werden ohne Zeichenpause gesendet,
- * die Wiedergabe kennt sie noch nicht.
+ * Prosigns stehen als `<AR>` (zusammengezogen, ohne Zeichenpause gesendet).
  */
 
-export type AbbrevKind = 'q' | 'abbr';
+export type AbbrevKind = 'q' | 'abbr' | 'prosign';
 
 export interface Abbrev {
   /** Zeichenfolge, wie sie gesendet wird (auch die ID). */
@@ -16,6 +15,7 @@ export interface Abbrev {
 }
 
 const q = (code: string, de: string, en: string, vi: string): Abbrev => ({ code, kind: 'q', de, en, vi });
+const p = (code: string, de: string, en: string, vi: string): Abbrev => ({ code, kind: 'prosign', de, en, vi });
 const a = (code: string, de: string, en: string, vi: string): Abbrev => ({ code, kind: 'abbr', de, en, vi });
 
 /** Reihenfolge = Lernreihenfolge (Häufigstes zuerst). */
@@ -59,6 +59,11 @@ export const ABBREVIATIONS: readonly Abbrev[] = [
   q('QRK', 'Verständlichkeit Ihrer Zeichen', 'Readability of your signals', 'Độ rõ tín hiệu của bạn'),
   q('QSA', 'Signalstärke Ihrer Zeichen', 'Strength of your signals', 'Cường độ tín hiệu của bạn'),
   q('QRG', 'Ihre genaue Frequenz', 'Your exact frequency', 'Tần số chính xác của bạn'),
+  p('<AR>', 'Ende der Sendung (Spruchende)', 'End of message', 'Kết thúc bản tin'),
+  p('<SK>', 'Ende der Verbindung', 'End of contact', 'Kết thúc liên lạc'),
+  p('<BK>', 'Break, Zwischenruf: Gegenstation darf einfallen', 'Break, go ahead and interrupt', 'Ngắt lời, trạm kia được chen vào'),
+  p('<KN>', 'Nur die gerufene Station soll antworten', 'Over, only the called station answers', 'Chỉ trạm được gọi trả lời'),
+  p('<BT>', 'Trennzeichen, neuer Absatz', 'Break in text, new paragraph', 'Dấu ngăn cách, đoạn mới'),
   q('QRA', 'Name meiner Station', 'The name of my station', 'Tên trạm của tôi'),
 ];
 

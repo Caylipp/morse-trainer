@@ -128,6 +128,7 @@ export const de = {
   'abbrev.progress': '{mastered} von {total} sicher, {due} fällig',
   'abbrev.q': 'Q-Code',
   'abbrev.abbr': 'Abkürzung',
+  'abbrev.prosign': 'Betriebszeichen (ohne Pause gegeben)',
   'abbrev.new': 'Neu',
   'abbrev.prompt': 'Was bedeutet das?',
   'abbrev.listenCarefully': 'Hör genau hin',

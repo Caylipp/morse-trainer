@@ -45,3 +45,28 @@ describe('timing', () => {
     ]);
   });
 });
+
+describe('Prosigns', () => {
+  const sp = farnsworthSpacing(20, 10);
+
+  it('sendet <AR> als ein Zeichen ohne Zeichenpause (.-.-.)', () => {
+    const { segments, chars } = buildSegments('<AR>', sp);
+    expect(chars).toEqual(['<AR>']);
+    const u = sp.unit;
+    expect(segments.map((s) => [s.on, s.duration])).toEqual([
+      [true, u], [false, u], [true, 3 * u], [false, u], [true, u], [false, u], [true, 3 * u], [false, u], [true, u],
+    ]);
+    expect(segments.some((s) => !s.on && s.duration === sp.charGap)).toBe(false);
+  });
+
+  it('unterscheidet <AR> von getrenntem A R', () => {
+    const joined = buildSegments('<AR>', sp).totalMs;
+    const split = buildSegments('AR', sp).totalMs;
+    expect(split - joined).toBeCloseTo(sp.charGap - sp.unit, 5);
+  });
+
+  it('mischt Prosigns mit Text und Wortpausen', () => {
+    const { chars } = buildSegments('CQ <BK> 73 <SK>', sp);
+    expect(chars).toEqual(['C', 'Q', '<BK>', '7', '3', '<SK>']);
+  });
+});

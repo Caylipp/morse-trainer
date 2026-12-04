@@ -129,6 +129,7 @@ export const en: Dictionary = {
   'abbrev.progress': '{mastered} of {total} solid, {due} due',
   'abbrev.q': 'Q code',
   'abbrev.abbr': 'Abbreviation',
+  'abbrev.prosign': 'Prosign (sent run together)',
   'abbrev.new': 'New',
   'abbrev.prompt': 'What does it mean?',
   'abbrev.listenCarefully': 'Listen closely',

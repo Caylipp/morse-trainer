@@ -9,7 +9,7 @@
  *   (Formel nach ARRL, Jon Bloom).
  */
 
-import { tokenizeText, MORSE_TABLE } from './morse';
+import { tokenizeText, codeOf } from './morse';
 
 export function unitMs(wpm: number): number {
   return 1200 / wpm;
@@ -67,7 +67,7 @@ export function buildSegments(
       if (ci > 0) segments.push({ on: false, duration: spacing.charGap });
       const charIndex = chars.length;
       chars.push(char);
-      const code = MORSE_TABLE[char];
+      const code = codeOf(char) ?? '';
       [...code].forEach((sym, si) => {
         if (si > 0) segments.push({ on: false, duration: spacing.unit });
         segments.push({ on: true, duration: sym === '.' ? spacing.unit : 3 * spacing.unit, charIndex });

@@ -23,3 +23,11 @@ describe('abbrev', () => {
     expect(choices).toHaveLength(4);
   });
 });
+
+describe('abbrev prosigns', () => {
+  it('enthält AR, SK, BK, KN, BT als Betriebszeichen', () => {
+    for (const c of ['<AR>', '<SK>', '<BK>', '<KN>', '<BT>']) {
+      expect(ABBREVIATIONS.find((x) => x.code === c)?.kind).toBe('prosign');
+    }
+  });
+});

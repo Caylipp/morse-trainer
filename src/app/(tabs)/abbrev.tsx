@@ -127,7 +127,7 @@ export default function AbbrevScreen() {
           {started && (
             <Text style={styles.muted}>
               {isNew && !answered ? `${t('abbrev.new')} · ` : ''}
-              {t(item.kind === 'q' ? 'abbrev.q' : 'abbrev.abbr')}
+              {t(item.kind === 'q' ? 'abbrev.q' : item.kind === 'prosign' ? 'abbrev.prosign' : 'abbrev.abbr')}
             </Text>
           )}
         </Pressable>
