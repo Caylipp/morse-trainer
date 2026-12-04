@@ -19,7 +19,7 @@ const ACCENT_ORDER: Accent[] = ['amber', 'teal', 'blue', 'violet', 'rose'];
 export default function SettingsScreen() {
   const { colors, styles } = useTheme(makeStyles);
   const t = useT();
-  const { settings, updateSettings, progress, setProgress, resetProgress, setSrs } = useStore();
+  const { settings, updateSettings, progress, setProgress, resetProgress, setSrs, setCharSrs } = useStore();
 
   const confirm = (message: string, onYes: () => void) => {
     if (Platform.OS === 'web') {
@@ -210,6 +210,13 @@ export default function SettingsScreen() {
                 </View>
               );
             })}
+            <Button
+              label={t('settings.reset', { label: t('settings.charSrs') })}
+              icon="refresh"
+              onPress={() =>
+                confirm(t('settings.resetConfirm', { label: t('settings.charSrs') }), () => setCharSrs({}))
+              }
+            />
             <Button
               label={t('settings.reset', { label: t('settings.abbrev') })}
               icon="refresh"

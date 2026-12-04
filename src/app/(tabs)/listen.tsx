@@ -12,6 +12,7 @@ import { playText, stopPlayback } from '../../audio/playback';
 import { SymbolRow } from '../../components/CodeDisplay';
 import { KochHeader } from '../../components/KochHeader';
 import { Button, Card } from '../../components/ui';
+import { review } from '../../lib/srs';
 import { pickNextChar, recordAttempt, unlockedChars } from '../../lib/koch';
 import { encodeChar, prettyCode } from '../../lib/morse';
 import { farnsworthSpacing } from '../../lib/timing';
@@ -24,13 +25,15 @@ interface Answer {
   correct: boolean;
 }
 
+const clock = () => Date.now();
+
 export default function ListenScreen() {
   const { colors, styles } = useTheme(makeStyles);
   const t = useT();
-  const { progress: all, setProgress, settings } = useStore();
+  const { progress: all, setProgress, settings, charSrs, setCharSrs } = useStore();
   const progress = all.listen;
   const [started, setStarted] = useState(false);
-  const [picked, setPicked] = useState(() => pickNextChar(progress));
+  const [picked, setPicked] = useState(() => pickNextChar(progress, undefined, Math.random, charSrs));
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [playing, setPlaying] = useState(false);
   const [unlocked, setUnlocked] = useState<string | null>(null);
@@ -63,8 +66,8 @@ export default function ListenScreen() {
     [settings],
   );
 
-  const next = (p = progress, previous = target) => {
-    const c = pickNextChar(p, previous);
+  const next = (p = progress, previous = target, srs = charSrs) => {
+    const c = pickNextChar(p, previous, Math.random, srs);
     setPicked(c);
     setAnswer(null);
     play(c);
@@ -75,6 +78,8 @@ export default function ListenScreen() {
     const correct = char === target;
     const result = recordAttempt(progress, target, correct, char);
     setProgress('listen', result.progress);
+    const nextSrs = review(charSrs, target, correct, clock());
+    setCharSrs(nextSrs);
     setAnswer({ picked: char, correct });
     if (settings.haptics) hapticResult(correct);
     if (result.unlocked) {
@@ -82,7 +87,7 @@ export default function ListenScreen() {
       return; // Weiter erst nach Bestätigung des neuen Zeichens.
     }
     if (!correct) play(target);
-    timer.current = setTimeout(() => next(result.progress, target), correct ? 700 : 2200);
+    timer.current = setTimeout(() => next(result.progress, target, nextSrs), correct ? 700 : 2200);
   };
 
   const targetCode = encodeChar(target) ?? '';

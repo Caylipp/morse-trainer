@@ -11,7 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button, Card, ProgressBar, SectionTitle, Segmented } from '../../components/ui';
 import { useT } from '../../i18n';
 import { ABBREV_IDS } from '../../lib/abbrev';
-import { charReports, topConfusions, totals } from '../../lib/koch';
+import { charReports, dueChars, topConfusions, totals, unlockedChars } from '../../lib/koch';
 import { dueCount, masteredCount } from '../../lib/srs';
 import { ProgressKind, useStore } from '../../state/store';
 import { Palette, useTheme } from '../../theme';
@@ -19,7 +19,7 @@ import { Palette, useTheme } from '../../theme';
 export default function StatsScreen() {
   const { colors, styles } = useTheme(makeStyles);
   const t = useT();
-  const { progress, srs } = useStore();
+  const { progress, srs, charSrs } = useStore();
   const [now] = useState(() => Date.now());
   const [kind, setKind] = useState<ProgressKind>('listen');
   const p = progress[kind];
@@ -76,6 +76,9 @@ export default function StatsScreen() {
                     <Text style={styles.small}>{Math.round(r.errorRate * 100)} % · {r.attempts}</Text>
                   </View>
                 ))}
+                <Text style={styles.muted}>
+                  {t('stats.charsDue', { due: dueChars(p, charSrs, now).length, total: unlockedChars(p).length })}
+                </Text>
               </Card>
             </View>
 

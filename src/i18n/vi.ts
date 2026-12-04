@@ -122,6 +122,7 @@ export const vi: Dictionary = {
   'stats.confusionHint': 'Ký tự đang luyện, câu trả lời đã chọn thay',
   'stats.confusionRow': '{char} thành {answered} ({n} lần)',
   'stats.noConfusions': 'Chưa có nhầm lẫn lặp lại.',
+  'stats.charsDue': 'Ký tự đến hạn: {due}/{total}',
   'stats.abbrev': 'Từ viết tắt',
   'stats.abbrevRow': '{mastered}/{total} đã chắc, {due} đến hạn',
   'abbrev.title': 'Mã Q và từ viết tắt',
@@ -145,6 +146,7 @@ export const vi: Dictionary = {
   'abbrev.keyCorrect': "Gõ đúng",
   'abbrev.keyWrong': "Chưa đúng. Mã nghe như thế này, bạn sẽ có lần thử khác sau",
   'abbrev.keyRestart': "Bắt đầu lại",
+  'settings.charSrs': 'Ký tự',
   'settings.abbrev': 'Từ viết tắt',
 
   'error.title': 'Đã xảy ra lỗi.',

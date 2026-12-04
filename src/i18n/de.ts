@@ -121,6 +121,7 @@ export const de = {
   'stats.confusionHint': 'Geübtes Zeichen, stattdessen gegebene Antwort',
   'stats.confusionRow': '{char} wurde zu {answered} ({n} Mal)',
   'stats.noConfusions': 'Noch keine wiederholten Verwechslungen.',
+  'stats.charsDue': 'Zeichen fällig: {due} von {total}',
   'stats.abbrev': 'Abkürzungen',
   'stats.abbrevRow': '{mastered} von {total} sicher, {due} fällig',
   'abbrev.title': 'Q-Codes und Abkürzungen',
@@ -144,6 +145,7 @@ export const de = {
   'abbrev.keyCorrect': "Richtig getastet",
   'abbrev.keyWrong': "Nicht ganz. So klingt der Code, probier es beim nächsten Mal wieder",
   'abbrev.keyRestart': "Von vorn beginnen",
+  'settings.charSrs': 'Zeichen',
   'settings.abbrev': 'Abkürzungen',
 
   'error.title': 'Da ist etwas schiefgelaufen.',

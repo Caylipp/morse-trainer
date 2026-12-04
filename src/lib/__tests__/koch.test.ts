@@ -5,12 +5,14 @@ import {
   initialProgress,
   KOCH_ORDER,
   pickNextChar,
+  dueChars,
   recordAttempt,
   setLevel,
   unlockedChars,
   UNLOCK_WINDOW,
   windowAccuracy,
 } from '../koch';
+import { review } from '../srs';
 
 describe('koch', () => {
   it('starts with K and M', () => {
@@ -87,5 +89,54 @@ describe('koch', () => {
     p = recordAttempt(p, 'K', false, 'M').progress;
     expect(topConfusions(p)).toEqual([]);
     expect(charReports(p, 2)).toEqual([]);
+  });
+
+  describe('pickNextChar mit Zeichen-SRS', () => {
+    const lvl4 = () => {
+      let p = initialProgress();
+      p = { ...p, level: 4 };
+      return p;
+    };
+    const NOW = 1_000_000;
+
+    it('bevorzugt faellige Zeichen im Mischanteil', () => {
+      const p = lvl4(); // K M U R
+      // R ist faellig, alle anderen nicht.
+      let srs = review({}, 'R', true, NOW - 2 * 24 * 3600_000); // Kasten 1, 10 min, laengst faellig
+      srs = review(srs, 'K', true, NOW);
+      srs = review(srs, 'M', true, NOW);
+      srs = review(srs, 'U', true, NOW);
+      expect(pickNextChar(p, undefined, () => 0.1, srs, NOW)).toBe('R');
+    });
+
+    it('nimmt bei hohem Zufallswert die bestehende Gewichtung', () => {
+      const p = lvl4();
+      const srs = review({}, 'R', true, NOW - 2 * 24 * 3600_000);
+      // 0.99 liegt ueber dem Anteil faelliger Zeichen: Ergebnis wie ohne srs.
+      expect(pickNextChar(p, undefined, () => 0.99, srs, NOW)).toBe(pickNextChar(p, undefined, () => 0.99));
+    });
+
+    it('verhaelt sich ohne faellige Zeichen wie bisher', () => {
+      const p = lvl4();
+      const srs = review({}, 'R', true, NOW); // erst in 10 min faellig
+      for (const r of [0.05, 0.4, 0.9]) {
+        expect(pickNextChar(p, 'K', () => r, srs, NOW)).toBe(pickNextChar(p, 'K', () => r));
+      }
+    });
+
+    it('wiederholt das vorige Zeichen nicht, wenn andere faellig sind und ignoriert nicht freigeschaltete', () => {
+      const p = lvl4();
+      let srs = review({}, 'R', true, NOW - 3 * 24 * 3600_000);
+      srs = review(srs, 'U', true, NOW - 3 * 24 * 3600_000);
+      srs = review(srs, 'Z', true, NOW - 3 * 24 * 3600_000); // nicht freigeschaltet
+      expect(pickNextChar(p, 'R', () => 0.1, srs, NOW)).toBe('U');
+    });
+  });
+
+  it('zaehlt faellige freigeschaltete Zeichen', () => {
+    const p = { ...initialProgress(), level: 4 };
+    let srs = review({}, 'R', true, 0);
+    srs = review(srs, 'Z', true, 0);
+    expect(dueChars(p, srs, 10 * 24 * 3600_000)).toEqual(['R']);
   });
 });

@@ -5,6 +5,8 @@
  * Alle Funktionen sind rein und arbeiten auf unveränderlichen Fortschritts-Objekten.
  */
 
+import { isDue, SrsState } from './srs';
+
 /** Reihenfolge wie bei LCWO.net (Learn CW Online). */
 export const KOCH_ORDER: readonly string[] = [
   'K', 'M', 'U', 'R', 'E', 'S', 'N', 'A', 'P', 'T', 'L', 'W', 'I', '.', 'J', 'Z', '=',
@@ -104,6 +106,14 @@ export function setLevel(progress: KochProgress, level: number): KochProgress {
   return { ...progress, level: clamped, window: [] };
 }
 
+/** Anteil der Züge, die bevorzugt aus fälligen Zeichen kommen (wenn welche fällig sind). */
+export const DUE_SHARE = 0.3;
+
+/** Freigeschaltete Zeichen, deren Leitner-Karte fällig ist. */
+export function dueChars(progress: KochProgress, charSrs: SrsState, now: number): string[] {
+  return unlockedChars(progress).filter((c) => charSrs[c] && isDue(charSrs[c], now));
+}
+
 /**
  * Wählt das nächste Übungszeichen. Schwache und neue Zeichen kommen häufiger,
  * direkte Wiederholungen seltener.
@@ -112,8 +122,19 @@ export function pickNextChar(
   progress: KochProgress,
   previous?: string,
   random: () => number = Math.random,
+  charSrs?: SrsState,
+  now: number = Date.now(),
 ): string {
   const chars = unlockedChars(progress);
+  // Mischung: Sind Zeichen fällig, kommt ein Teil der Züge aus den fälligen (niedrigster Kasten zuerst),
+  // der Rest nutzt weiter die Gewichtung unten.
+  if (charSrs) {
+    let due = dueChars(progress, charSrs, now);
+    if (due.length > 1) due = due.filter((c) => c !== previous);
+    if (due.length > 0 && random() < DUE_SHARE) {
+      return due.sort((a, b) => charSrs[a].box - charSrs[b].box || charSrs[a].due - charSrs[b].due)[0];
+    }
+  }
   const newest = newestChar(progress);
   const weights = chars.map((c) => {
     const acc = charAccuracy(progress.stats[c]);

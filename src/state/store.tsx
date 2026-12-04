@@ -24,11 +24,15 @@ interface Store {
   /** Lernstand der Abkürzungen (Spaced Repetition). */
   srs: SrsState;
   setSrs: (state: SrsState) => void;
+  /** Leitner-Kästen der einzelnen Koch-Zeichen (Senden und Hören gemeinsam). */
+  charSrs: SrsState;
+  setCharSrs: (state: SrsState) => void;
 }
 
 const SETTINGS_KEY = 'morse.settings.v1';
 const PROGRESS_KEY = 'morse.progress.v1';
 const SRS_KEY = 'morse.srs.v1';
+const CHAR_SRS_KEY = 'morse.charsrs.v1';
 
 const StoreContext = createContext<Store | null>(null);
 
@@ -41,16 +45,19 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   });
 
   const [srs, setSrs] = useState<SrsState>({});
+  const [charSrs, setCharSrs] = useState<SrsState>({});
 
   useEffect(() => {
     (async () => {
       try {
-        const [s, p, r] = await Promise.all([
+        const [s, p, r, cr] = await Promise.all([
           AsyncStorage.getItem(SETTINGS_KEY),
           AsyncStorage.getItem(PROGRESS_KEY),
           AsyncStorage.getItem(SRS_KEY),
+          AsyncStorage.getItem(CHAR_SRS_KEY),
         ]);
         if (r) setSrs(JSON.parse(r));
+        if (cr) setCharSrs(JSON.parse(cr));
         if (s) setSettings(migrateSettings(JSON.parse(s)));
         if (p) {
           const parsed = JSON.parse(p);
@@ -79,6 +86,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     if (loaded) AsyncStorage.setItem(SRS_KEY, JSON.stringify(srs)).catch(() => {});
   }, [loaded, srs]);
 
+  useEffect(() => {
+    if (loaded) AsyncStorage.setItem(CHAR_SRS_KEY, JSON.stringify(charSrs)).catch(() => {});
+  }, [loaded, charSrs]);
+
   const updateSettings = useCallback((patch: Partial<Settings>) => {
     setSettings((prev) => ({ ...prev, ...patch }));
   }, []);
@@ -92,8 +103,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ loaded, settings, updateSettings, progress, setProgress, resetProgress, srs, setSrs }),
-    [loaded, settings, updateSettings, progress, setProgress, resetProgress, srs],
+    () => ({ loaded, settings, updateSettings, progress, setProgress, resetProgress, srs, setSrs, charSrs, setCharSrs }),
+    [loaded, settings, updateSettings, progress, setProgress, resetProgress, srs, charSrs],
   );
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }

@@ -122,6 +122,7 @@ export const en: Dictionary = {
   'stats.confusionHint': 'Practiced character, answer given instead',
   'stats.confusionRow': '{char} became {answered} ({n} times)',
   'stats.noConfusions': 'No repeated mix-ups yet.',
+  'stats.charsDue': 'Characters due: {due} of {total}',
   'stats.abbrev': 'Abbreviations',
   'stats.abbrevRow': '{mastered} of {total} solid, {due} due',
   'abbrev.title': 'Q codes and abbreviations',
@@ -145,6 +146,7 @@ export const en: Dictionary = {
   'abbrev.keyCorrect': "Keyed correctly",
   'abbrev.keyWrong': "Not quite. This is how the code sounds, you will get another go later",
   'abbrev.keyRestart': "Start over",
+  'settings.charSrs': 'Characters',
   'settings.abbrev': 'Abbreviations',
 
   'error.title': 'Something went wrong.',

@@ -18,6 +18,7 @@ import { MorseTree } from '../../components/MorseTree';
 import { Button, Card } from '../../components/ui';
 import { KeyerApi, useKeyer } from '../../hooks/useKeyer';
 import { DecoderEvent } from '../../lib/decoder';
+import { review } from '../../lib/srs';
 import { pickNextChar, recordAttempt, unlockedChars } from '../../lib/koch';
 import { encodeChar, prettyCode } from '../../lib/morse';
 import { farnsworthSpacing } from '../../lib/timing';
@@ -31,15 +32,17 @@ interface Feedback {
   sentChar?: string;
 }
 
+const clock = () => Date.now();
+
 export default function LearnScreen() {
   useKeepAwake();
   const { colors, styles } = useTheme(makeStyles);
   const t = useT();
   const { height } = useWindowDimensions();
-  const { progress: all, setProgress, settings } = useStore();
+  const { progress: all, setProgress, settings, charSrs, setCharSrs } = useStore();
   const progress = all.send;
 
-  const [picked, setPicked] = useState(() => pickNextChar(progress));
+  const [picked, setPicked] = useState(() => pickNextChar(progress, undefined, Math.random, charSrs));
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [unlocked, setUnlocked] = useState<string | null>(null);
   const [streak, setStreak] = useState(0);
@@ -80,6 +83,8 @@ export default function LearnScreen() {
       const correct = letter.char === goal;
       const result = recordAttempt(progress, goal, correct, letter.char);
       setProgress('send', result.progress);
+      const nextSrs = review(charSrs, goal, correct, clock());
+      setCharSrs(nextSrs);
       setFeedback({ correct, sentCode: letter.code, sentChar: letter.char });
       setStreak((s) => (correct ? s + 1 : 0));
       if (settings.haptics) hapticResult(correct);
@@ -89,13 +94,13 @@ export default function LearnScreen() {
         () => {
           api.clear();
           setFeedback(null);
-          setPicked(pickNextChar(result.progress, goal));
+          setPicked(pickNextChar(result.progress, goal, Math.random, nextSrs));
           busy.current = false;
         },
         correct ? 700 : 1600,
       );
     },
-    [progress, target, setProgress, settings.haptics],
+    [progress, target, setProgress, settings.haptics, charSrs, setCharSrs],
   );
 
   const keyer = useKeyer(onEvents);
@@ -105,7 +110,7 @@ export default function LearnScreen() {
   const skip = () => {
     if (busy.current) return;
     keyer.clear();
-    setPicked(pickNextChar(progress, target));
+    setPicked(pickNextChar(progress, target, Math.random, charSrs));
   };
 
   const treeHeight = Math.max(120, Math.min(190, height * 0.22));
